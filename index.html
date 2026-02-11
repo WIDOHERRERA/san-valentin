@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para ti ❤️</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    background: linear-gradient(135deg,#ff9acb,#ffd6e7);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align:center;
+}
+
+/* corazones */
+.heart{
+    position:absolute;
+    color:red;
+    font-size:20px;
+    animation:flotar 6s linear infinite;
+}
+
+@keyframes flotar{
+    0%{transform:translateY(100vh);opacity:1;}
+    100%{transform:translateY(-10vh);opacity:0;}
+}
+
+#contenedor{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+button{
+    padding:12px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    margin:10px;
+}
+
+#si{
+    background:#ff4081;
+    color:white;
+}
+
+#no{
+    background:#ccc;
+}
+img{
+    width:250px;
+    border-radius:15px;
+    margin-top:20px;
+}
+</style>
+</head>
+
+
+<body>
+
+<audio id="musica" src="musica.mp3" loop></audio>
+
+<div id="contenedor">
+    <h1>¿Quieres ser mi San Valentín? ❤️</h1>
+    <button id="si">Sí 💘</button>
+    <button id="no">No 😢</button>
+</div>
+
+<script>
+let botonSi = document.getElementById("si");
+let botonNo = document.getElementById("no");
+let contenedor = document.getElementById("contenedor");
+let musica = document.getElementById("musica");
+
+let tamano = 18;
+
+/* música al primer toque */
+document.body.addEventListener("click", ()=>{
+    musica.play();
+},{once:true});
+
+
+/* corazones animados */
+setInterval(()=>{
+    let heart = document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(20+Math.random()*30)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+},300);
+
+
+/* NO huye */
+botonNo.addEventListener("mouseover",()=>{
+    botonNo.style.position="absolute";
+    botonNo.style.left=Math.random()*80+"vw";
+    botonNo.style.top=Math.random()*80+"vh";
+
+    tamano+=6;
+    botonSi.style.fontSize=tamano+"px";
+});
+
+
+/* SI */
+botonSi.addEventListener("click",()=>{
+
+    contenedor.innerHTML=`
+        <h1>Sabía que dirías que sí 😍</h1>
+        <h2>Te amo muchísimo ❤️</h2>
+        <img src="foto.jpeg">
+    `;
+
+    confeti();
+});
+
+
+/* confeti */
+function confeti(){
+    for(let i=0;i<120;i++){
+        let c=document.createElement("div");
+        c.style.position="absolute";
+        c.style.width="8px";
+        c.style.height="8px";
+        c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+        c.style.left=Math.random()*100+"vw";
+        c.style.top="-10px";
+        c.style.animation="fall 3s linear forwards";
+        document.body.appendChild(c);
+    }
+}
+
+let style=document.createElement("style");
+style.innerHTML=`
+@keyframes fall{
+to{transform:translateY(100vh) rotate(720deg);}
+}`;
+document.head.appendChild(style);
+
+</script>
+
+</body>
+</html>
